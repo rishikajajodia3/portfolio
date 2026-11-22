@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-cream: #fff8ee;
+  --color-cream-deep: #fbecd6;
+  --color-ink: #1f1a17;
+  --color-ink-soft: #4a403a;
+  --color-coral: #ff6b57;
+  --color-coral-deep: #d9452f;
+  --color-cobalt: #2f5bea;
+  --color-cobalt-deep: #1e3fb4;
+  --color-sun: #ffc93c;
+  --color-mint: #7ed6b2;
+  --color-lilac: #b9a6ff;
+
+  --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-chunky: 6px 6px 0 0 var(--color-ink);
+  --shadow-chunky-sm: 4px 4px 0 0 var(--color-ink);
+  --shadow-chunky-lg: 10px 10px 0 0 var(--color-ink);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--color-cream);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Visible, friendly keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-cobalt);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* Tailwind v4 custom utilities: single-property utilities like bg-* still override these */
+@utility paper {
+  background-image: radial-gradient(rgba(31, 26, 23, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@utility card {
+  border: 2.5px solid var(--color-ink);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-chunky);
+  background-color: white;
+}
+
+@utility chip {
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 0 var(--color-ink);
+}
+
+/* Custom cursor: only applied when the component enables it (fine pointer, motion OK) */
+html.has-custom-cursor,
+html.has-custom-cursor a,
+html.has-custom-cursor button {
+  cursor: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 1rem;
 }
